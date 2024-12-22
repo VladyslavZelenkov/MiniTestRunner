@@ -7,43 +7,43 @@ namespace MiniTestRunner
 {
     public static class TestDiscoverer
     {
-        public static void DiscoverTests(string testAssemblyPath)
-        {
-            var assembly = Assembly.LoadFrom(testAssemblyPath);
+        //public static void DiscoverTests(string testAssemblyPath)
+        //{
+        //    var assembly = Assembly.LoadFrom(testAssemblyPath);
 
             
-            var testClasses = assembly.GetTypes()
-                .Where(type => type.GetCustomAttribute<TestClass>() != null)
-                .ToList();
+        //    var testClasses = assembly.GetTypes()
+        //        .Where(type => type.GetCustomAttribute<TestClass>() != null)
+        //        .ToList();
 
-            if (testClasses.Count() == 0)
-            {
-                Console.WriteLine("No test classes found.");
-                return;
-            }
+        //    if (testClasses.Count() == 0)
+        //    {
+        //        Console.WriteLine("No test classes found.");
+        //        return;
+        //    }
 
-            Console.WriteLine("Discovered Test Classes:");
-            foreach (var testClass in testClasses)
-            {
-                Console.WriteLine($"- {testClass.Name}");
+        //    Console.WriteLine("Discovered Test Classes:");
+        //    foreach (var testClass in testClasses)
+        //    {
+        //        Console.WriteLine($"- {testClass.Name}");
 
-                var testMethods = testClass.GetMethods()
-                    .Where(m => m.GetCustomAttribute<TestMethod>() != null)
-                    .ToList();
+        //        var testMethods = testClass.GetMethods()
+        //            .Where(m => m.GetCustomAttribute<TestMethod>() != null)
+        //            .ToList();
 
-                if (testMethods.Count() == 0)
-                {
-                    Console.WriteLine($"No test methods found in {testClass.Name}.");
-                    continue;
-                }
+        //        if (testMethods.Count() == 0)
+        //        {
+        //            Console.WriteLine($"No test methods found in {testClass.Name}.");
+        //            continue;
+        //        }
 
-                Console.WriteLine($"  Test Methods in {testClass.Name}:");
-                foreach (var method in testMethods)
-                {
-                    Console.WriteLine($"  - {method.Name}");
-                }
-            }
-        }
+        //        Console.WriteLine($"  Test Methods in {testClass.Name}:");
+        //        foreach (var method in testMethods)
+        //        {
+        //            Console.WriteLine($"  - {method.Name}");
+        //        }
+        //    }
+        //}
 
         public static void Main(string[] args)
         {
